@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetworkWars — Tactical Strategy. Fair Play.</title>
+  <meta name="description" content="NetworkWars is tactical strategy built on a single rule: skill is the only currency. No ads. No pay-to-win. Free on iOS and Android.">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-dark: #050e0e;
+      --bg-mid: #061210;
+      --bg-light: #0a1f1e;
+      --border: #0d2422;
+      --accent: #009fa2;
+      --accent-dark: #008795;
+      --gold: #f4c407;
+      --gold-dark: #d4a800;
+      --text: #e8f4f4;
+      --text-sec: #7ab0b0;
+      --text-muted: #5a9090;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-mid) 50%, var(--bg-dark) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,159,162,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      max-width: 700px;
+    }
+
+    .hero .tagline {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--text-sec);
+      margin-bottom: 2rem;
+      max-width: 560px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    .store-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: 12px;
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .store-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-mid);
+    }
+
+    .store-btn .label-sm {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      display: block;
+      text-align: left;
+    }
+
+    /* Features */
+    .features {
+      padding: 5rem 1.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 3rem;
+      color: var(--accent);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .feature-card p {
+      color: var(--text-sec);
+      font-size: 0.95rem;
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 4rem 1.5rem;
+      text-align: center;
+      background: var(--bg-mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cta-section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-section p {
+      color: var(--text-sec);
+      margin-bottom: 1.5rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-section .store-links {
+      margin-top: 1.5rem;
+    }
+
+    /* FAQ */
+    .faq {
+      padding: 5rem 1.5rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .faq h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 3rem;
+      color: var(--accent);
+    }
+
+    .faq-item {
+      margin-bottom: 2rem;
+    }
+
+    .faq-item h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .faq-item p {
+      color: var(--text-sec);
+      font-size: 0.95rem;
+    }
+
+    /* Signup */
+    .signup {
+      padding: 4rem 1.5rem;
+      text-align: center;
+      background: var(--bg-mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .signup h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .signup p {
+      color: var(--text-sec);
+      margin-bottom: 1.5rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .signup .privacy-line {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    .signup-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 440px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .signup-form input[type="email"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .signup-form input[type="email"]:focus {
+      border-color: var(--accent);
+    }
+
+    .signup-form button {
+      padding: 0.8rem 1.5rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: var(--bg-dark);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .signup-form button:hover {
+      background: var(--accent-dark);
+    }
+
+    .signup-success {
+      display: none;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    .signup-success p {
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--text-sec);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <span class="badge">Launching June 12, 2026</span>
+    <h1>Your Rank Is Earned, Not Bought.</h1>
+    <p class="tagline">NetworkWars is tactical strategy built on a single rule: skill is the only currency. No ads. No pay-to-win. Just you versus the network.</p>
+    <div class="store-links">
+      <a href="#" class="store-btn" aria-label="Download on the App Store">
+        <span>
+          <span class="label-sm">Download on the</span>
+          App Store
+        </span>
+      </a>
+      <a href="#" class="store-btn" aria-label="Get it on Google Play">
+        <span>
+          <span class="label-sm">Get it on</span>
+          Google Play
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Why NetworkWars?</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true">&#9876;</span>
+        <h3>Tactical Network Warfare</h3>
+        <p>Command forces across procedurally generated maps. Capture nodes, cut enemy supply lines, and control territory in matches that are quick enough for a commute but deep enough for a tournament.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true">&#9881;</span>
+        <h3>Deterministic Combat</h3>
+        <p>Every outcome is the result of your decisions. No dice rolls, no RNG, no luck-based mechanics. When you win, you earned it. When you lose, you know why.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true">&#9733;</span>
+        <h3>Military-Ranked Progression</h3>
+        <p>Rise through 7 rank tiers — from Initiate to Strategos. Exceptional players earn elite designations: Elite, Dominant, and the rare Unstoppable prefix, held by the top 1.6% of players.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true">&#127942;</span>
+        <h3>27 Achievement Badges</h3>
+        <p>Earn commendations across six categories: Participation, Victory, Win Rate, Tactical, Streaks, and Tournament. Every badge marks a permanent milestone in your career.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon" aria-hidden="true">&#128274;</span>
+        <h3>Zero Ads. Zero Pay-to-Win. Ever.</h3>
+        <p>Free players and premium players play the exact same game with the exact same rules. The optional Commander Elite upgrade ($4.99, one-time) unlocks cosmetics, leaderboards, and tournament access — never a gameplay advantage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Play Free. Rise Through the Ranks.</h2>
+    <p>Available on iOS and Android. No account required. No internet required. Just download and play.</p>
+    <div class="store-links">
+      <a href="#" class="store-btn" aria-label="Download on the App Store">
+        <span>
+          <span class="label-sm">Download on the</span>
+          App Store
+        </span>
+      </a>
+      <a href="#" class="store-btn" aria-label="Get it on Google Play">
+        <span>
+          <span class="label-sm">Get it on</span>
+          Google Play
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>FAQ</h2>
+
+    <div class="faq-item">
+      <h3>Is NetworkWars free?</h3>
+      <p>Yes. The full game is free to download and play — every map, every difficulty level, every AI opponent. There is an optional one-time premium upgrade (Commander Elite, $4.99) that unlocks cosmetic features, full statistics, leaderboard placement, and tournament access. It never gives a gameplay advantage.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Is it pay-to-win?</h3>
+      <p>No. Free and premium players play the exact same game with the exact same rules. There are no consumable purchases, no power-ups for sale, and no way to buy rank advancement. Your performance is the only thing that determines your rank.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Are there ads?</h3>
+      <p>None. Zero. Ever. There are no ads in NetworkWars — not between matches, not in menus, not anywhere. This is a core design principle, not a temporary promotion.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Do I need an internet connection?</h3>
+      <p>No. Core gameplay is fully offline. You need a connection only for leaderboard syncing and tournament participation.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What platforms is it available on?</h3>
+      <p>iOS (App Store) and Android (Google Play). The game is built with .NET MAUI for a native experience on both platforms.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What is the Commander Elite upgrade?</h3>
+      <p>Commander Elite is a one-time $4.99 purchase — not a subscription. It unlocks full career statistics, global leaderboard placement, complete badge visibility, cosmetic profile elements, and access to virtual tournaments. Free players keep full gameplay access with no restrictions.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Is there multiplayer?</h3>
+      <p>NetworkWars features competitive AI opponents with multiple difficulty levels and distinct playstyles. Virtual tournaments allow you to compete against other players' scores in time-bounded events. There is no real-time PvP.</p>
+    </div>
+  </section>
+
+  <section class="signup" id="signup">
+    <h2>Be First on the Network.</h2>
+    <p>NetworkWars launches June 12. Drop your email and we'll send you a download link the moment it goes live — plus early intel on launch tournaments and exclusive badges.</p>
+    <form class="signup-form" id="signupForm">
+      <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address">
+      <button type="submit">Notify Me at Launch</button>
+    </form>
+    <div class="signup-success" id="signupSuccess">
+      <h3>You're on the List.</h3>
+      <p>We'll send your download link on June 12. In the meantime, follow @NetworkWarsGame for strategy tips and launch countdown updates.</p>
+    </div>
+    <p class="privacy-line">No spam. One email on launch day. Unsubscribe anytime.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 NetworkWars. All rights reserved.</p>
+    <p style="margin-top:0.5rem"><a href="https://jordangreenhall.github.io/networkwars-legal/privacy-policy/">Privacy</a> &middot; <a href="https://jordangreenhall.github.io/networkwars-legal/terms-of-service/">Terms</a> &middot; <a href="https://jordangreenhall.github.io/networkwars-legal/support/">Support</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var email = this.querySelector('input[name="email"]').value;
+      // TODO: Wire to backend/email service (e.g. Mailchimp, SendGrid, Supabase)
+      console.log('Launch signup:', email);
+      this.style.display = 'none';
+      document.getElementById('signupSuccess').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
